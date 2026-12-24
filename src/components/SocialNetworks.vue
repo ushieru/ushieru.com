@@ -1,24 +1,30 @@
+<script setup>
+import Icon from './Icon.vue'
+
+defineProps({
+  socials: {
+    type: Array,
+    required: true,
+  },
+})
+</script>
+
 <template>
-    <div class="flex gap-3 mt-10">
-        <a href="https://github.com/ushieru/" target="_blank" rel="noreferrer" class="flex flex-col items-center">
-            <div class="flex items-center rounded-full bg-gray-200 border-2 border-gray-200 mb-2">
-                <img alt="ushieru's github" src='/github.svg' height="64" width="64" class="rounded-full" />
-            </div>
-            <p>Github</p>
-        </a>
-        <a href="https://www.credly.com/users/uziel-atlai-cocolan-flores" target="_blank" rel="noreferrer" class="flex flex-col items-center">
-            <div class="flex items-center rounded-full bg-gray-200 border-2 border-gray-200 mb-2">
-                <img alt="ushieru's credly" src='/credly.svg' height="64" width="64"
-                    class="rounded-full" />
-            </div>
-            <p class='truncate text-center'>Credly</p>
-        </a>
-        <a href="https://www.linkedin.com/in/uzielcocolan/" target="_blank" rel="noreferrer"
-            class="flex flex-col items-center">
-            <div class="flex items-center rounded-full bg-gray-200 border-2 border-gray-200 mb-2">
-                <img alt="ushieru's linkedin" src='/linkedin.svg' height="64" width="64" class="rounded-full" />
-            </div>
-            <p>Linkedin</p>
-        </a>
-    </div>
+  <ul class="flex flex-wrap items-center gap-5">
+    <li v-for="item in socials" :key="item.id">
+      <a
+        :href="item.url"
+        target="_blank"
+        rel="noreferrer"
+        class="group inline-flex items-center gap-2 rounded-md py-1 text-sm text-ink-secondary transition-colors duration-150 ease-out hover:text-ink-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+      >
+        <Icon
+          :name="item.icon"
+          :size="16"
+          class="text-ink-muted transition-colors duration-150 ease-out group-hover:text-ink-primary"
+        />
+        <span>{{ item.label }}</span>
+      </a>
+    </li>
+  </ul>
 </template>
